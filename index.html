@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stay updated with the latest cricket news, live scores, player profiles, and video highlights on CricPulse." />
+  <meta property="og:title" content="CricPulse - Your Ultimate Cricket News Hub" />
+  <meta property="og:description" content="Stay updated with the latest cricket news, live scores, player profiles, and video highlights." />
+  <meta property="og:image" content="https://img.icons8.com/ios-filled/50/32c36c/cricket.png" />
+  <title>CricPulse - Your Ultimate Cricket News Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <h1 class="logo"><div class="logo-icons"><img src="https://img.icons8.com/ios-filled/50/32c36c/cricket.png" alt="Cricket Bat" class="bat-icon"><img src="https://img.icons8.com/ios-filled/50/32c36c/cricket-ball.png" alt="Cricket Ball" class="ball-icon"></div><span class="cric">Cric</span><span class="pulse">Pulse</span></h1>
+      <ul class="nav-links">
+        <li><a href="#latest">Latest</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#live-scores">Live Scores</a></li>
+        <li><a href="#fixtures">Fixtures</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#top-players">Players</a></li>
+        <li><a href="#weather">Weather</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+      <form class="search-form">
+        <input type="search" placeholder="Search matches, players..." aria-label="Search" />
+        <button type="submit">🔍</button>
+      </form>
+    </nav>
+
+    <div class="live-scores-bar">
+      <div class="container">
+        <div class="live-scores-content">
+          <span class="live-label">LIVE SCORES</span>
+          <div class="live-matches">
+            <div class="live-match-item">
+              <span class="match-teams">India vs Australia</span>
+              <span class="match-score">245/4 (45.2) | 180/6 (38.0)</span>
+            </div>
+            <div class="live-match-item">
+              <span class="match-teams">England vs South Africa</span>
+              <span class="match-score">120/3 (15.4) | 115/7 (18.0)</span>
+            </div>
+            <div class="live-match-item">
+              <span class="match-teams">Pakistan vs New Zealand</span>
+              <span class="match-score">150/2 (20.0) | 145/5 (19.5)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content container">
+      <p class="tag">Live Cricket • Breaking News • Match Insights</p>
+      <h2>Your Daily Dose of Cricket Updates</h2>
+      <p class="subtitle">
+        Stay ahead with live scores, post-match analysis, transfer rumors,
+        and exclusive stories from the world of cricket.
+      </p>
+      <div class="hero-actions">
+        <a href="#latest" class="btn btn-primary">Read Top Stories</a>
+        <a href="#newsletter" class="btn btn-secondary">Subscribe Now</a>
+      </div>
+    </div>
+
+    <div class="hero-ads container">
+      <div class="ad-tile">
+        <img src="https://via.placeholder.com/200x80/32c36c/ffffff?text=Sponsor+1" alt="Sponsor 1">
+      </div>
+      <div class="ad-tile">
+        <img src="https://via.placeholder.com/200x80/4ade80/ffffff?text=Sponsor+2" alt="Sponsor 2">
+      </div>
+      <div class="ad-tile">
+        <img src="https://via.placeholder.com/200x80/3b82f6/ffffff?text=Sponsor+3" alt="Sponsor 3">
+      </div>
+      <div class="ad-tile">
+        <img src="https://via.placeholder.com/200x80/60a5fa/ffffff?text=Sponsor+4" alt="Sponsor 4">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="latest" class="section container">
+      <div class="section-heading">
+        <h3>Latest News</h3>
+        <a href="#">View all</a>
+      </div>
+
+      <div class="news-grid">
+        <article class="card">
+          <span class="chip">International</span>
+          <h4>India clinches thriller in final over against Australia</h4>
+          <p>Virat Kohli’s composed knock and late fireworks sealed a memorable chase in Mumbai.</p>
+          <a href="#">Read more →</a>
+        </article>
+
+        <article class="card">
+          <span class="chip">IPL 2026</span>
+          <h4>Young pacers to watch out for in this year’s IPL</h4>
+          <p>Scouts are excited by a new generation of quick bowlers lighting up domestic circuits.</p>
+          <a href="#">Read more →</a>
+        </article>
+
+        <article class="card">
+          <span class="chip">Women’s Cricket</span>
+          <h4>England announces squad for upcoming T20 series</h4>
+          <p>Two uncapped all-rounders earn call-ups as team management builds for the World Cup.</p>
+          <a href="#">Read more →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="highlights" class="section alt">
+      <div class="container highlight-wrap">
+        <div>
+          <p class="tag">Featured Match</p>
+          <h3>Pakistan vs South Africa — 2nd ODI Preview</h3>
+          <p>
+            Pitch report suggests early seam movement before turning into a batting paradise.
+            Team combinations and powerplay strategy could decide the contest.
+          </p>
+          <a href="#" class="btn btn-primary">Match Center</a>
+        </div>
+        <div class="score-box">
+          <p class="score-title">Last Result</p>
+          <h4>Pakistan 287/8</h4>
+          <p>South Africa 281/9</p>
+          <strong>Pakistan won by 6 runs</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="fixtures" class="section container">
+      <div class="section-heading">
+        <h3>Upcoming Fixtures</h3>
+      </div>
+      <div class="fixture-list">
+        <div class="fixture-item">
+          <span>India vs New Zealand</span>
+          <span>Feb 23 • 7:30 PM</span>
+        </div>
+        <div class="fixture-item">
+          <span>England vs Sri Lanka</span>
+          <span>Feb 24 • 4:00 PM</span>
+        </div>
+        <div class="fixture-item">
+          <span>Australia vs Pakistan</span>
+          <span>Feb 25 • 8:00 PM</span>
+        </div>
+        <div class="fixture-item">
+          <span>South Africa vs West Indies</span>
+          <span>Feb 26 • 2:00 PM</span>
+        </div>
+        <div class="fixture-item">
+          <span>Bangladesh vs Afghanistan</span>
+          <span>Feb 27 • 10:00 AM</span>
+        </div>
+        <div class="fixture-item">
+          <span>World Cup 2026: Semi-Final 1</span>
+          <span>Feb 28 • 6:00 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <div class="section-heading">
+        <h3>Latest Features</h3>
+        <a href="#">Explore all</a>
+      </div>
+
+      <div class="news-grid">
+        <article class="card">
+          <span class="chip">Live Updates</span>
+          <h4>Real-time Score Tracking</h4>
+          <p>Get instant updates on live matches with ball-by-ball commentary and scorecards.</p>
+          <a href="#">Try it now →</a>
+        </article>
+
+        <article class="card">
+          <span class="chip">Analytics</span>
+          <h4>Player Performance Stats</h4>
+          <p>Dive deep into player statistics, career highlights, and performance trends.</p>
+          <a href="#">View stats →</a>
+        </article>
+
+        <article class="card">
+          <span class="chip">Fantasy</span>
+          <h4>Fantasy Cricket Tips</h4>
+          <p>Expert picks, captain suggestions, and strategies to boost your fantasy team.</p>
+          <a href="#">Get tips →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="live-scores" class="section container">
+      <div class="section-heading">
+        <h3>Live Scores</h3>
+        <a href="#">View all matches</a>
+      </div>
+
+      <div class="live-scores-grid">
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">World Cup 2026</span>
+            <span class="status live">LIVE</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">India</span>
+              <span class="score">245/4 (45.2 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">Australia</span>
+              <span class="score">180/6 (38.0 ov)</span>
+            </div>
+          </div>
+          <p class="update">Kohli hits a boundary! India needs 65 runs in 72 balls.</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">T20 Series</span>
+            <span class="status live">LIVE</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">England</span>
+              <span class="score">120/3 (15.4 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">South Africa</span>
+              <span class="score">115/7 (18.0 ov)</span>
+            </div>
+          </div>
+          <p class="update">England chasing 160. Stokes on fire with 45*.</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">IPL 2026</span>
+            <span class="status">COMPLETED</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">Mumbai Indians</span>
+              <span class="score">198/5 (20 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">Chennai Super Kings</span>
+              <span class="score">185/8 (20 ov)</span>
+            </div>
+          </div>
+          <p class="result">Mumbai Indians won by 13 runs</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">World Cup 2026</span>
+            <span class="status">COMPLETED</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">Pakistan</span>
+              <span class="score">287/8 (50 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">South Africa</span>
+              <span class="score">281/9 (50 ov)</span>
+            </div>
+          </div>
+          <p class="result">Pakistan won by 6 runs</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">T20 Series</span>
+            <span class="status">COMPLETED</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">Australia</span>
+              <span class="score">165/7 (20 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">New Zealand</span>
+              <span class="score">168/4 (19.3 ov)</span>
+            </div>
+          </div>
+          <p class="result">New Zealand won by 6 wickets</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">ODI Series</span>
+            <span class="status">COMPLETED</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">England</span>
+              <span class="score">320/6 (50 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">Sri Lanka</span>
+              <span class="score">285/10 (48.2 ov)</span>
+            </div>
+          </div>
+          <p class="result">England won by 35 runs</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">IPL 2026</span>
+            <span class="status">COMPLETED</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">Royal Challengers Bangalore</span>
+              <span class="score">210/8 (20 ov)</span>
+            </div>
+            <div class="team">
+              <span class="team-name">Sunrisers Hyderabad</span>
+              <span class="score">214/5 (19.4 ov)</span>
+            </div>
+          </div>
+          <p class="result">Sunrisers Hyderabad won by 5 wickets</p>
+        </div>
+
+        <div class="live-match">
+          <div class="match-header">
+            <span class="series">Test Series</span>
+            <span class="status">COMPLETED</span>
+          </div>
+          <div class="teams">
+            <div class="team">
+              <span class="team-name">India</span>
+              <span class="score">450 & 280/5d</span>
+            </div>
+            <div class="team">
+              <span class="team-name">West Indies</span>
+              <span class="score">320 & 180/10 (45.2 ov)</span>
+            </div>
+          </div>
+          <p class="result">India won by 230 runs</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="top-players" class="section container">
+      <div class="section-heading">
+        <h3>Top Players</h3>
+        <a href="#">View all players</a>
+      </div>
+
+      <div class="players-grid">
+        <div class="player-card">
+          <div class="player-avatar">
+            <img src="https://img.icons8.com/ios-filled/100/32c36c/cricket-player.png" alt="Virat Kohli" />
+          </div>
+          <h4>Virat Kohli</h4>
+          <p class="player-role">Batsman</p>
+          <div class="player-stats">
+            <span>Runs: 12,000+</span>
+            <span>Avg: 58.2</span>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-avatar">
+            <img src="https://img.icons8.com/ios-filled/100/32c36c/cricket-ball.png" alt="Jasprit Bumrah" />
+          </div>
+          <h4>Jasprit Bumrah</h4>
+          <p class="player-role">Bowler</p>
+          <div class="player-stats">
+            <span>Wickets: 150+</span>
+            <span>Econ: 6.8</span>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <div class="player-avatar">
+            <img src="https://img.icons8.com/ios-filled/100/32c36c/cricket.png" alt="Ben Stokes" />
+          </div>
+          <h4>Ben Stokes</h4>
+          <p class="player-role">All-rounder</p>
+          <div class="player-stats">
+            <span>Runs: 8,500+</span>
+            <span>Wickets: 200+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="weather" class="section alt">
+      <div class="container weather-wrap">
+        <h3>Weather Forecast</h3>
+        <p>Check the weather conditions for upcoming matches</p>
+        <div class="weather-grid">
+          <div class="weather-card">
+            <h4>India vs New Zealand</h4>
+            <p>Feb 23 • Mumbai</p>
+            <div class="weather-info">
+              <span class="temp">28°C</span>
+              <span class="condition">Partly Cloudy</span>
+            </div>
+            <p class="forecast">Good batting conditions expected</p>
+          </div>
+
+          <div class="weather-card">
+            <h4>England vs Sri Lanka</h4>
+            <p>Feb 24 • London</p>
+            <div class="weather-info">
+              <span class="temp">12°C</span>
+              <span class="condition">Rainy</span>
+            </div>
+            <p class="forecast">Possible interruptions due to rain</p>
+          </div>
+
+          <div class="weather-card">
+            <h4>Australia vs Pakistan</h4>
+            <p>Feb 25 • Sydney</p>
+            <div class="weather-info">
+              <span class="temp">25°C</span>
+              <span class="condition">Sunny</span>
+            </div>
+            <p class="forecast">Perfect weather for cricket</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" class="section container">
+      <div class="section-heading">
+        <h3>Video Highlights</h3>
+        <a href="#">View all videos</a>
+      </div>
+
+      <div class="videos-grid">
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/HattTvBgQ9o" title="SRH vs MI IPL 2025: Record-Breaking 277/3 Match Highlights | Sunrisers Hyderabad vs Mumbai Indians" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <h4>SRH vs MI IPL 2025 Highlights</h4>
+          <p>Exhilarating highlights from SRH vs MI match with record-breaking scores.</p>
+        </div>
+
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/Y6sDRkGn654" title="GT vs RR IPL FULL HIGHLIGHTS 🔥 _ Gujarat Titans vs Rajasthan royals Ipl highlights" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <h4>GT vs RR IPL Highlights</h4>
+          <p>Full highlights of GT vs RR IPL match with key moments.</p>
+        </div>
+
+        <div class="video-card">
+          <iframe src="https://www.youtube.com/embed/U0wtpB3dc80" title="#RCB VS #SRH 287-3 Highest Score in #IPL Match Highlights | IPL Matches | IPL Best Matches Ipl2025" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <h4>RCB vs SRH IPL Highlights</h4>
+          <p>Highlights of RCB vs SRH with the highest IPL team score of 287-3.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section alt">
+      <div class="container newsletter">
+        <h3>Never Miss a Cricket Headline</h3>
+        <p>Get match recaps, breaking stories, and fantasy tips straight to your inbox.</p>
+        <form class="subscribe-form">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-content">
+        <div>
+          <h4>About CricPulse</h4>
+          <p>Your ultimate destination for cricket news, live scores, player profiles, and video highlights.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#latest">Latest News</a></li>
+            <li><a href="#live-scores">Live Scores</a></li>
+            <li><a href="#players">Top Players</a></li>
+            <li><a href="#videos">Video Highlights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <p>Stay connected on social media for the latest updates.</p>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>&copy; 2026 CricPulse. All rights reserved.</p>
+        <p>Built for cricket fans, by Bamani's Cric Club India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top">↑</a>
+</body>
+</html>git 
