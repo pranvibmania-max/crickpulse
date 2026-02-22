@@ -287,6 +287,11 @@ a {
   gap: 1rem;
 }
 
+.live-refresh-info {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .live-label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -519,6 +524,12 @@ a {
 .section-heading a {
   color: var(--primary);
   font-weight: 600;
+}
+
+.live-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 .news-grid {
@@ -1067,6 +1078,11 @@ a {
 
   .live-match-item {
     min-width: 150px;
+  }
+
+  .live-heading-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .hero-content {

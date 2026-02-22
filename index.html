@@ -39,6 +39,7 @@
       <div class="container">
         <div class="live-scores-content">
           <span class="live-label">LIVE SCORES</span>
+          <span class="live-refresh-info" id="ticker-refresh">Refreshing in 15s</span>
           <div class="live-matches">
             <div class="live-match-item">
               <span class="match-teams">India vs Australia</span>
@@ -202,7 +203,10 @@
     <section id="live-scores" class="section container">
       <div class="section-heading">
         <h3>Live Scores</h3>
-        <a href="#">View all matches</a>
+        <div class="live-heading-actions">
+          <span class="live-refresh-info" id="grid-refresh">Last updated: --</span>
+          <a href="#">View all matches</a>
+        </div>
       </div>
 
       <div class="live-scores-grid">
@@ -504,5 +508,147 @@
   </footer>
 
   <a href="#top" class="back-to-top">↑</a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const LIVE_REFRESH_MS = 15000;
+      const LIVE_STATUS = "LIVE";
+      const tickerRefreshEl = document.getElementById("ticker-refresh");
+      const gridRefreshEl = document.getElementById("grid-refresh");
+      let secondsUntilRefresh = Math.floor(LIVE_REFRESH_MS / 1000);
+
+      const liveCards = Array.from(document.querySelectorAll("#live-scores .live-match")).filter((card) => {
+        const statusEl = card.querySelector(".status");
+        if (!statusEl) return false;
+        const statusText = statusEl.textContent.trim().toUpperCase();
+        return statusEl.classList.contains("live") || statusText === LIVE_STATUS;
+      });
+
+      if (!liveCards.length) return;
+
+      const parseScore = (scoreText) => {
+        const match = scoreText.match(/(\d+)\/(\d+)\s*\((\d+)(?:\.(\d+))?\s*ov\)/i);
+        if (!match) return null;
+
+        return {
+          runs: Number(match[1]),
+          wickets: Number(match[2]),
+          overs: Number(match[3]),
+          balls: Number(match[4] || 0),
+        };
+      };
+
+      const formatScore = ({ runs, wickets, overs, balls }) => `${runs}/${wickets} (${overs}.${balls} ov)`;
+
+      const getOverLimit = (score) => (score.overs >= 30 ? 50 : 20);
+
+      const advanceScore = (score) => {
+        if (!score) return null;
+
+        const overLimit = getOverLimit(score);
+        if (score.overs >= overLimit) return score;
+
+        const updated = { ...score };
+        updated.runs += Math.floor(Math.random() * 7);
+
+        if (updated.wickets < 10 && Math.random() < 0.15) {
+          updated.wickets += 1;
+        }
+
+        const ballIncrease = 1 + Math.floor(Math.random() * 2);
+        updated.balls += ballIncrease;
+
+        while (updated.balls >= 6) {
+          updated.overs += 1;
+          updated.balls -= 6;
+        }
+
+        if (updated.overs > overLimit || (updated.overs === overLimit && updated.balls > 0)) {
+          updated.overs = overLimit;
+          updated.balls = 0;
+        }
+
+        return updated;
+      };
+
+      const getMatchName = (card) => {
+        const teamNames = Array.from(card.querySelectorAll(".team-name")).map((el) => el.textContent.trim());
+        return teamNames.join(" vs ");
+      };
+
+      const getUpdatedLine = (score) => {
+        const stamp = new Date().toLocaleTimeString();
+        return `Live update: ${score.runs}/${score.wickets} in ${score.overs}.${score.balls} ov (Updated ${stamp})`;
+      };
+
+      const getTimeStamp = () =>
+        new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      const setRefreshMeta = () => {
+        if (gridRefreshEl) {
+          gridRefreshEl.textContent = `Last updated: ${getTimeStamp()}`;
+        }
+
+        if (tickerRefreshEl) {
+          tickerRefreshEl.textContent = `Refreshing in ${secondsUntilRefresh}s`;
+        }
+      };
+
+      const syncLiveTicker = () => {
+        const liveCardScoreMap = new Map();
+
+        liveCards.forEach((card) => {
+          const matchName = getMatchName(card);
+          const teamScores = Array.from(card.querySelectorAll(".team .score")).map((el) => el.textContent.trim());
+
+          if (matchName && teamScores.length === 2) {
+            liveCardScoreMap.set(matchName, `${teamScores[0]} | ${teamScores[1]}`);
+          }
+        });
+
+        document.querySelectorAll(".live-match-item").forEach((item) => {
+          const teamsEl = item.querySelector(".match-teams");
+          const scoreEl = item.querySelector(".match-score");
+          if (!teamsEl || !scoreEl) return;
+
+          const scoreFromLiveCard = liveCardScoreMap.get(teamsEl.textContent.trim());
+          if (scoreFromLiveCard) {
+            scoreEl.textContent = scoreFromLiveCard;
+          }
+        });
+      };
+
+      const updateLiveMatches = () => {
+        liveCards.forEach((card) => {
+          const firstTeamScoreEl = card.querySelector(".team .score");
+          const updateEl = card.querySelector(".update");
+          if (!firstTeamScoreEl) return;
+
+          const parsedScore = parseScore(firstTeamScoreEl.textContent.trim());
+          const nextScore = advanceScore(parsedScore);
+          if (!nextScore) return;
+
+          firstTeamScoreEl.textContent = formatScore(nextScore);
+          if (updateEl) {
+            updateEl.textContent = getUpdatedLine(nextScore);git push -u origin main
+          }
+        });
+
+        syncLiveTicker();
+        secondsUntilRefresh = Math.floor(LIVE_REFRESH_MS / 1000);
+        setRefreshMeta();
+      };
+
+      setRefreshMeta();
+      updateLiveMatches();
+      setInterval(updateLiveMatches, LIVE_REFRESH_MS);
+      setInterval(() => {
+        if (secondsUntilRefresh > 0) {
+          secondsUntilRefresh -= 1;
+        }
+        setRefreshMeta();
+      }, 1000);
+    });
+  </script>
 </body>
 </html>
